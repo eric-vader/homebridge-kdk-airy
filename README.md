@@ -121,8 +121,8 @@ Homebridge platform and `homebridge-ui/` the settings page. `test/fake-fan.ts` i
 tests.
 
 Releasing: `make bump` (or `make bump BUMP=minor`) bumps the version, commits, tags and pushes; then `make release`, with `NOTES="..."` or `NOTES_FILE=path` for release notes above the generated ones. It creates the GitHub release
-tagged `v` followed by the version, and the `Publish to npm` workflow stages that version on npm using the
-`NPM_TOKEN` repository secret, a "Read and write (stage only)" npm access token. A staged version is not public
+tagged `v` followed by the version, and the `Publish to npm` workflow stages that version on npm through npm
+trusted publishing, with no npm token stored in the repository. A staged version is not public
 until it is approved with your npm login and 2FA: `make approve` lists the staged versions and approves the one
 you pick.
 
