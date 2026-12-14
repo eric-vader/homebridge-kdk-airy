@@ -7,7 +7,7 @@ HOMEBRIDGE := node_modules/homebridge/bin/homebridge.js
 DEV := .dev/node_modules
 UI := $(DEV)/homebridge-config-ui-x
 
-.PHONY: build clean lint test check watch bridge dev bump release approve
+.PHONY: build clean lint test check watch bridge dev bump release
 
 build: node_modules
 	$(NPM) run build
@@ -56,15 +56,9 @@ bump: check
 	npm version $(BUMP)
 	git push --follow-tags
 
-# Create the GitHub release for the current version; the "Publish to npm" workflow then stages it on npm.
+# Create the GitHub release for the current version; the "Publish to npm" workflow then publishes it to npm.
 # Notes are generated from the commits; NOTES="text" or NOTES_FILE=path puts your own notes above them.
 release: check
 	git diff --quiet && git diff --cached --quiet
 	gh release create v$(VERSION) --title v$(VERSION) --generate-notes \
 	  $(if $(NOTES),--notes "$(NOTES)") $(if $(NOTES_FILE),--notes-file "$(NOTES_FILE)")
-
-# Approve the version staged by the workflow, with your npm login and 2FA. Lists the staged versions first.
-# `npm stage` needs a newer npm than Node ships with, so the latest npm is run through npx.
-approve:
-	npx -y npm@latest stage list homebridge-kdk-airy
-	@read -p "stage id to approve: " id && npx -y npm@latest stage approve $$id
