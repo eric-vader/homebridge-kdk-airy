@@ -1,7 +1,6 @@
-# Stages the package on npm when a GitHub release is published. Authenticates with npm trusted publishing (OIDC):
-# the package's npm settings trust this workflow file in eric-vader/homebridge-kdk-airy to stage versions, so no npm
-# token is stored in the repository. A staged version is not public until a maintainer approves it with
-# `npm stage approve <stage-id>` and 2FA (see README, Development).
+# Publishes the package to npm when a GitHub release is published. Authenticates with npm trusted publishing (OIDC):
+# the package's npm settings trust this workflow file in eric-vader/homebridge-kdk-airy to publish, so no npm
+# token is stored in the repository. The version goes live as soon as the workflow succeeds.
 name: Publish to npm
 
 on:
@@ -25,4 +24,4 @@ jobs:
       - run: npm ci
       - name: Check that the release tag matches package.json
         run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
-      - run: npm stage publish --access public
+      - run: npm publish --access public
